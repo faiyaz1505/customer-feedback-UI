@@ -1,0 +1,35 @@
+<div class="dashboard">
+  <h2>Admin Feedback Dashboard</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Feedback</th>
+        <th>Date</th>
+        <th>User ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fb of feedbacks">
+        <td>{{ fb.feedbackId }}</td>
+        <td>
+          <span *ngIf="editId !== fb.feedbackId">{{ fb.feedbackMsg }}</span>
+          <input *ngIf="editId === fb.feedbackId" [(ngModel)]="editMsg" />
+        </td>
+        <td>{{ formatDate(fb.feedbackDate) | date:'yyyy-MMM-dd' }}</td>
+        <td>{{ fb.userId }}</td>
+        <td>
+          <button *ngIf="editId !== fb.feedbackId" (click)="startEdit(fb)">Edit</button>
+          <button *ngIf="editId === fb.feedbackId" (click)="saveEdit(fb)">Save</button>
+          <button (click)="deleteFeedback(fb.feedbackId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p [ngClass]="messageClass">{{ message }}</p>
+
+  <a (click)="logout()" class="logout">Log Out</a>
+</div>

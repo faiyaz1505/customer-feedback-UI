@@ -1,0 +1,16 @@
+
+<div class="feedback-box">
+  <h2>Feedback</h2>
+
+  <p *ngIf="hasFeedback">Edit / Add feedback: You already submitted feedback, you can edit it below.</p>
+  <p *ngIf="!hasFeedback">Edit / Add feedback: No feedback found, please add new.</p>
+
+  <form (ngSubmit)="onSubmit()">
+    <textarea [(ngModel)]="feedbackMsg" name="feedbackMsg" placeholder="Write your feedback here..." required></textarea>
+    <button type="submit">{{ hasFeedback ? 'Update Feedback' : 'Add Feedback' }}</button>
+  </form>
+
+  <p [ngClass]="messageClass">{{ message }}</p>
+
+  <a (click)="logout()" class="logout">Log Out</a>
+</div>
